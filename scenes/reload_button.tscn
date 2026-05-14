@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cuhputxu2y3yo"]
+
+[ext_resource type="Script" uid="uid://capsfsn2pd2pc" path="res://scripts/reload_button.gd" id="1_reload_btn_script"]
+[ext_resource type="Texture2D" uid="uid://daw3qyfwaeb0j" path="res://assets/reload.png" id="2_reload_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_reload_enabled"]
+atlas = ExtResource("2_reload_tex")
+region = Rect2(0, 0, 1920, 1112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_reload_disabled"]
+atlas = ExtResource("2_reload_tex")
+region = Rect2(0, 1112, 1920, 1112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_reload"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_reload_enabled")
+}],
+"loop": false,
+"name": &"enabled",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_reload_disabled")
+}],
+"loop": false,
+"name": &"disabled",
+"speed": 1.0
+}]
+
+[node name="ReloadButton" type="Control"]
+mouse_filter = 2
+script = ExtResource("1_reload_btn_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+centered = true
+sprite_frames = SubResource("SpriteFrames_reload")
+animation = &"disabled"

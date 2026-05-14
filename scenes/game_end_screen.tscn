@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://ukl0jhatdd0s"]
+
+[ext_resource type="Script" uid="uid://b417cyy7jekl6" path="res://scripts/game_end_screen.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_summary"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+bg_color = Color(0.05, 0.06, 0.09, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9, 0.18, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(1, 0.82, 0.05, 0.55)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.98, 0.86, 0.08, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.75, 0.58, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.88, 0.72, 0.02, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.55, 0.42, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(1, 0.93, 0.35, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.85, 0.68, 0.05, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="GameEndScreen" type="CanvasLayer" unique_id=140221752]
+layer = 120
+script = ExtResource("1_script")
+
+[node name="DimOverlay" type="ColorRect" parent="." unique_id=656686353]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=791558772]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="MainColumn" type="VBoxContainer" parent="CenterContainer" unique_id=213813885]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="RaidEndedLabel" type="Label" parent="CenterContainer/MainColumn" unique_id=435693964]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.78, 1)
+theme_override_font_sizes/font_size = 20
+text = "ALKANSHOT RAID ENDED"
+horizontal_alignment = 1
+
+[node name="BigRankLabel" type="Label" parent="CenterContainer/MainColumn" unique_id=727709621]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.75, 0.85, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 44
+text = "RANK #1"
+horizontal_alignment = 1
+
+[node name="SummaryPanel" type="PanelContainer" parent="CenterContainer/MainColumn" unique_id=743929401]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_summary")
+
+[node name="SummaryHBox" type="HBoxContainer" parent="CenterContainer/MainColumn/SummaryPanel" unique_id=30985361]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="EarnedColumn" type="VBoxContainer" parent="CenterContainer/MainColumn/SummaryPanel/SummaryHBox" unique_id=755039913]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="EarnedCaption" type="Label" parent="CenterContainer/MainColumn/SummaryPanel/SummaryHBox/EarnedColumn" unique_id=60264092]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.58, 0.62, 1)
+theme_override_font_sizes/font_size = 13
+text = "EARNED"
+horizontal_alignment = 1
+
+[node name="SummaryEarnedValue" type="Label" parent="CenterContainer/MainColumn/SummaryPanel/SummaryHBox/EarnedColumn" unique_id=841585658]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.2, 1)
+theme_override_font_sizes/font_size = 22
+text = "PHP 0"
+horizontal_alignment = 1
+
+[node name="RankColumn" type="VBoxContainer" parent="CenterContainer/MainColumn/SummaryPanel/SummaryHBox" unique_id=1154367346]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="RankCaption" type="Label" parent="CenterContainer/MainColumn/SummaryPanel/SummaryHBox/RankColumn" unique_id=1920764815]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.58, 0.62, 1)
+theme_override_font_sizes/font_size = 13
+text = "RANK"
+horizontal_alignment = 1
+
+[node name="SummaryRankValue" type="Label" parent="CenterContainer/MainColumn/SummaryPanel/SummaryHBox/RankColumn" unique_id=1238178421]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "#1"
+horizontal_alignment = 1
+
+[node name="LeaderboardSection" type="VBoxContainer" parent="CenterContainer/MainColumn" unique_id=614933815]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RoomLeaderboardLabel" type="Label" parent="CenterContainer/MainColumn/LeaderboardSection" unique_id=438167760]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.74, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+text = "LEADERBOARD"
+
+[node name="LeaderboardList" type="VBoxContainer" parent="CenterContainer/MainColumn/LeaderboardSection" unique_id=990233986]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BottomSection" type="VBoxContainer" parent="CenterContainer/MainColumn" unique_id=1757371518]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PlayAgainButton" type="Button" parent="CenterContainer/MainColumn/BottomSection" unique_id=611544927]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.06, 1)
+theme_override_colors/font_pressed_color = Color(0.05, 0.05, 0.06, 1)
+theme_override_colors/font_hover_color = Color(0.05, 0.05, 0.06, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "PLAY AGAIN TOMORROW"
+
+[node name="FooterLabel" type="Label" parent="CenterContainer/MainColumn/BottomSection" unique_id=1911373035]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.48, 0.52, 1)
+theme_override_font_sizes/font_size = 10
+text = "Scores reset daily. Same room, same chaos."
+horizontal_alignment = 1
+autowrap_mode = 3

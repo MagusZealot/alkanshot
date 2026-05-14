@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://855yww35g375"]
+
+[ext_resource type="Script" path="res://scripts/bullet.gd" id="1_bullet"]
+[ext_resource type="Texture2D" uid="uid://ltp6aj5nc4x8" path="res://assets/bullet_npc.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y25gk"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 806, 1221)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5glv"]
+atlas = ExtResource("2_tex")
+region = Rect2(806, 0, 806, 1221)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoqba"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 1221, 806, 1221)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qncy5"]
+atlas = ExtResource("2_tex")
+region = Rect2(806, 1221, 806, 1221)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tamys"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 806, 1221)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tamys"]
+animations = [{
+"frames": [{
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_y25gk")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_l5glv")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_eoqba")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_qncy5")
+}],
+"loop": true,
+"name": &"explode",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tamys")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bullet"]
+size = Vector2(4, 5.5)
+
+[node name="NpcBullet" type="Area2D"]
+collision_layer = 2
+collision_mask = 8
+script = ExtResource("1_bullet")
+bullet_texture = ExtResource("2_tex")
+sheet_columns = 2
+sheet_rows = 2
+explosion_frame_duration = 0.06
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.005378096, 0.0051700487)
+sprite_frames = SubResource("SpriteFrames_tamys")
+animation = &"fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_bullet")
+

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://clfbrwbcasthg"]
+
+[ext_resource type="Script" uid="uid://ge4jtemf5ytp" path="res://scripts/player_alkanyon.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://oytiwmnfnxos" path="res://scripts/player_weapon.gd" id="2_weapon"]
+[ext_resource type="Texture2D" uid="uid://dc8li5ibxxdkj" path="res://assets/Alkanyon_sprite_sheet..png" id="3_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0"]
+atlas = ExtResource("3_sheet")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1"]
+atlas = ExtResource("3_sheet")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2"]
+atlas = ExtResource("3_sheet")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3"]
+atlas = ExtResource("3_sheet")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 18.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(120, 44.166664)
+
+[node name="Player" type="Area2D" unique_id=1499767688]
+script = ExtResource("1_player")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1737753815]
+position = Vector2(0, 1)
+
+[node name="Weapon" type="Node" parent="." unique_id=1309121940]
+script = ExtResource("2_weapon")
+bullet_speed = 400.0
+bullet_size = 3.0
+shots_per_second = 3.0
+starting_ammo = 30
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=914587273]
+position = Vector2(0, -0.99999976)
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"shoot"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=6397114]
+visible = false
+position = Vector2(0, 4.5)
+scale = Vector2(0.2, 1.2)
+shape = SubResource("RectangleShape2D_player")
+disabled = true
+debug_color = Color(0, 0.6, 0.69803923, 0)

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bwcwbiaj1y4xw"]
+
+[ext_resource type="Script" uid="uid://kt5l3sjjxmb5" path="res://scripts/obstacle_triangle.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c3mgjsh3e8j0t" path="res://assets/obstacle_triangle.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27db0"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 165, 223)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5pq1"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 165, 223)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbdfj"]
+atlas = ExtResource("2_tex")
+region = Rect2(165, 0, 165, 223)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v1kfm"]
+atlas = ExtResource("2_tex")
+region = Rect2(330, 0, 165, 223)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hhxj"]
+atlas = ExtResource("2_tex")
+region = Rect2(495, 0, 165, 223)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_loghp"]
+atlas = ExtResource("2_tex")
+region = Rect2(660, 0, 165, 223)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b5o4d"]
+atlas = ExtResource("2_tex")
+region = Rect2(825, 0, 165, 223)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v7ath"]
+animations = [{
+"frames": [{
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_27db0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_s5pq1")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_rbdfj")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_v1kfm")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_2hhxj")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_loghp")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_b5o4d")
+}],
+"loop": true,
+"name": &"explode",
+"speed": 3.9
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ob"]
+points = PackedVector2Array(0, -21.315, -21, 17.685, 22.5, 17.685)
+
+[node name="ObstacleTriangle" type="Area2D" unique_id=1678063108]
+position = Vector2(0, -8.79)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_script")
+spin_degrees_per_second = 135.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1402501214]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_v7ath")
+animation = &"explode"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1760404193]
+visible = false
+shape = SubResource("ConvexPolygonShape2D_ob")

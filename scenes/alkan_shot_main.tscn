@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://cnruq4aj4u2bx"]
+
+[ext_resource type="Script" uid="uid://bltgp3tnjv30q" path="res://scripts/path_follow_player.gd" id="1_path_follow_player"]
+[ext_resource type="PackedScene" uid="uid://clfbrwbcasthg" path="res://scenes/player.tscn" id="2_player_scene"]
+[ext_resource type="PackedScene" uid="uid://qfijbagwqeds" path="res://scenes/obstacle_circle.tscn" id="3_oyuvv"]
+[ext_resource type="PackedScene" uid="uid://bxdegsiuq3yet" path="res://scenes/obstacle_square.tscn" id="4_boygg"]
+[ext_resource type="Texture2D" uid="uid://b6lymkpkvwbpu" path="res://assets/alkansya.png" id="5_alkansya"]
+[ext_resource type="PackedScene" uid="uid://bwcwbiaj1y4xw" path="res://scenes/obstacle_triangle.tscn" id="5_uta6a"]
+[ext_resource type="Script" uid="uid://d1jiw5gtyky3n" path="res://scripts/target_alkansya.gd" id="6_target"]
+[ext_resource type="Script" uid="uid://c8spwnalknsh0" path="res://scripts/obstacle_spawner.gd" id="7_spawner"]
+[ext_resource type="Script" uid="uid://cms8m8leo5nv4" path="res://scripts/npc_cannons.gd" id="8_npc_cannons"]
+[ext_resource type="PackedScene" uid="uid://paxqeiy0eghy" path="res://scenes/hud.tscn" id="9_hud"]
+[ext_resource type="Texture2D" uid="uid://bmvw281qxusp5" path="res://assets/bg.png" id="10_bg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mls0g"]
+radius = 56.8725
+
+[sub_resource type="Curve2D" id="Curve2D_uta6a"]
+bake_interval = 4.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 86, 997, 0, 0, 0, 0, 94.200005, 994.9525, 0, 0, 0, 0, 102.4, 993.00995, 0, 0, 0, 0, 110.6, 991.1725, 0, 0, 0, 0, 118.8, 989.44, 0, 0, 0, 0, 127, 987.8125, 0, 0, 0, 0, 135.2, 986.29004, 0, 0, 0, 0, 143.40001, 984.8725, 0, 0, 0, 0, 151.59999, 983.55994, 0, 0, 0, 0, 159.8, 982.35254, 0, 0, 0, 0, 168, 981.25, 0, 0, 0, 0, 176.2, 980.2525, 0, 0, 0, 0, 184.4, 979.36, 0, 0, 0, 0, 192.6, 978.5725, 0, 0, 0, 0, 200.8, 977.8901, 0, 0, 0, 0, 209, 977.3125, 0, 0, 0, 0, 217.20001, 976.83997, 0, 0, 0, 0, 225.4, 976.47253, 0, 0, 0, 0, 233.6, 976.21, 0, 0, 0, 0, 241.79999, 976.0525, 0, 0, 0, 0, 250, 976, 0, 0, 0, 0, 258.2, 976.0525, 0, 0, 0, 0, 266.40002, 976.20996, 0, 0, 0, 0, 274.6, 976.4725, 0, 0, 0, 0, 282.8, 976.83997, 0, 0, 0, 0, 291, 977.3125, 0, 0, 0, 0, 299.2, 977.89, 0, 0, 0, 0, 307.4, 978.5725, 0, 0, 0, 0, 315.6, 979.36, 0, 0, 0, 0, 323.8, 980.25244, 0, 0, 0, 0, 332, 981.25, 0, 0, 0, 0, 340.19998, 982.3525, 0, 0, 0, 0, 348.4, 983.55994, 0, 0, 0, 0, 356.6, 984.8725, 0, 0, 0, 0, 364.80002, 986.29004, 0, 0, 0, 0, 373, 987.8125, 0, 0, 0, 0, 381.2, 989.44, 0, 0, 0, 0, 389.39996, 991.1725, 0, 0, 0, 0, 397.59998, 993.01, 0, 0, 0, 0, 405.8, 994.9525, 0, 0, 0, 0, 414, 997)
+}
+point_count = 41
+
+[node name="AlkanSHOT-Main" type="Node2D" unique_id=1666991620]
+
+[node name="ScreenBackground" type="CanvasLayer" parent="." unique_id=1489651190]
+layer = -100
+
+[node name="Background" type="TextureRect" parent="ScreenBackground" unique_id=166737980]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1095694241]
+position = Vector2(249, 445)
+position_smoothing_enabled = true
+position_smoothing_speed = 12.0
+
+[node name="TargetAlkansya" type="Area2D" parent="." unique_id=295878253]
+position = Vector2(250, 252)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("6_target")
+
+[node name="Sprite2D" type="Sprite2D" parent="TargetAlkansya" unique_id=1792280939]
+scale = Vector2(0.165, 0.165)
+texture = ExtResource("5_alkansya")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetAlkansya" unique_id=213111315]
+visible = false
+position = Vector2(0.9999999, -6)
+rotation = -2.628466
+skew = 0.10297442
+shape = SubResource("CircleShape2D_mls0g")
+
+[node name="ObstacleSystem" type="Node2D" parent="." unique_id=884210003]
+
+[node name="ObstacleSpawner" type="Node2D" parent="ObstacleSystem" unique_id=884210004]
+script = ExtResource("7_spawner")
+scene_circle = ExtResource("3_oyuvv")
+scene_square = ExtResource("4_boygg")
+scene_triangle = ExtResource("5_uta6a")
+obstacle_visual_scale_min = 0.4
+obstacle_visual_scale_max = 0.8
+release_interval_min_sec = 0.05
+release_interval_max_sec = 0.3
+d_base = 40
+d_hard_min = 20
+d_hard_max = 100
+npc_spawn_speed_per_extra = 0.4
+npc_spawn_speed_multiplier_min = 0.7999999999999999
+npc_spawn_speed_multiplier_max = 3.0
+inner_circle_aggressive_when_living_below = 20
+deep_space_bulk_count = 15
+deep_space_rise_start_scale_mul = 0.1
+deep_space_rise_start_alpha = 0.2
+shower_deficit_threshold = 13
+shower_count_min = 10
+shower_count_max = 15
+simulate_rtp_sine = true
+rtp_sine_period_sec = 5.0
+
+[node name="ObstacleLayer" type="Node2D" parent="ObstacleSystem/ObstacleSpawner" unique_id=884210005]
+
+[node name="NpcCannons" type="Node2D" parent="." unique_id=884210006]
+script = ExtResource("8_npc_cannons")
+npc_count = 11
+misfire_chance = 0.05
+
+[node name="HUD" parent="." unique_id=1074806700 instance=ExtResource("9_hud")]
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1251898727]
+position = Vector2(2, -258)
+curve = SubResource("Curve2D_uta6a")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1665437677]
+position = Vector2(250.00002, 976)
+progress = 165.77437
+rotates = false
+loop = false
+script = ExtResource("1_path_follow_player")
+
+[node name="Player" parent="Path2D/PathFollow2D" unique_id=389121607 instance=ExtResource("2_player_scene")]
